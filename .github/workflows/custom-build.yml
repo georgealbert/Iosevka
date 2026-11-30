@@ -170,7 +170,7 @@ jobs:
           done
 
           for STYLE in "Regular"; do
-            python width.py ${PRAGMA_ID_500}-${STYLE}.ttf -l -200 -n 30 -a 1040
+            python width.py -f 500 ${PRAGMA_ID_500}-${STYLE}.ttf -l -200 -n 30 -a 1000
 
             gftools update-nameids "${PRAGMA_ID_500}-${STYLE}.ttf" \
               --uniqueid "$PRAGMA_ID_500-$STYLE-$NOW" \
