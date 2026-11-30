@@ -112,3 +112,46 @@ hintParams = ["-a", "qqq"]
     # [buildPlans.Pragmasevka.slopes]
     # upright = "default.Upright"
     # italic = "default.Italic"
+
+[buildPlans.Pragmasevka500]
+family = "Pragmasevka500"
+spacing = "term"
+serifs = "sans"
+noCvSs = true
+exportGlyphNames = true
+buildTextureFeature = true
+
+hintParams = ["-a", "qqq"]
+
+    [buildPlans.Pragmasevka500.widths.Normal]
+    shape = 500
+    menu  = 5
+    css   = "normal"
+
+    [buildPlans.Pragmasevka500.metricOverride]
+    # 关键调整：压低高度，接近 Inconsolata 比例，同时适配 CJK
+    cap         = 625    # 大写字高，从默认 735 降至 625，更方正
+    ascender    = 670    # 升部高度，略高于 cap，保持 b/d/h/k/l 的辨识度
+    xHeight     = 460    # 小写 x 高，从默认 520 降至 460，减少“瘦长”感
+    parenSize   = 840    # 括号高度，随整体高度缩放
+    symbolMid   = 315    # 符号垂直中心，微调以匹配新的重心
+    leading     = 1050   # 行高，建议与你的 CJK 字体行高保持一致（如思源黑体通常为 1000-1100）
+
+    [buildPlans.Pragmasevka500.ligations]
+    inherits="default-calt"
+    enables = [
+        "eqslasheq",
+        "kern-dotty",
+        "kern-bars",
+        "llggeq",
+        "--fast-chaining--"
+    ]
+    disables = ["slash-asterisk"]
+
+    [buildPlans.Pragmasevka500.variants]
+    inherits = "ss08"
+
+    [buildPlans.Pragmasevka500.weights.Regular]
+    shape = 425
+    menu = 400
+    css = 400

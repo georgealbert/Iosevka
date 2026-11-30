@@ -20,6 +20,9 @@ env:
   PRAGMA_NAME: Pragmasevka Nerd Font Mono + LXGW WenKai Mono Lite
   PRAGMA_ID: PragmasevkaNFM+LXGWMonoLite
   PRAGMA: Pragmasevka
+  PRAGMA_NAME_500: Pragma500 NFM+LXGW WenKai Lite
+  PRAGMA_ID_500: Pragma500NFM+LXGWLite
+  PRAGMA_500: Pragmasevka500
   SS05_NAME: IosevkaTermSS05 Nerd Font Mono + LXGW WenKai Mono Lite
   SS05_ID: IosevkaTermSS05NFM+LXGWWenKaiMonoLite
   SS05: IosevkaTermSS05
@@ -66,6 +69,7 @@ jobs:
           npm install
           npm run build -- ttf::${{ matrix.fontName }}
           npm run build -- ttf::${PRAGMA}
+          npm run build -- ttf::${PRAGMA_500}
 
       - name: Patch Iosevka
         run: |
@@ -73,6 +77,7 @@ jobs:
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-Italic.ttf
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Regular.ttf
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Italic.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA_500}/TTF/${PRAGMA_500}-Regular.ttf
 
       - name: Download LXGWWenKaiMonoLite
         run: |
@@ -103,6 +108,15 @@ jobs:
               "$PRAGMA_NAME $STYLE" \
               "$STYLE" \
               "$PRAGMA_ID-${STYLE}.ttf"
+
+            fontforge "fuse_fonts.ff" \
+              "LXGWWenKaiMonoLite-${STYLE}.ttf" \
+              "${PRAGMA_500}NerdFontMono-${STYLE}.ttf" \
+              "$PRAGMA_ID_500-$STYLE" \
+              "$PRAGMA_NAME_500" \
+              "$PRAGMA_NAME_500 $STYLE" \
+              "$STYLE" \
+              "$PRAGMA_ID_500-${STYLE}.ttf"
           done
 
       - name: Set tag name env
@@ -155,6 +169,22 @@ jobs:
             mv "${PRAGMA_ID}-${STYLE}.ttf.fix" "${PRAGMA_ID}-${STYLE}.ttf"
           done
 
+          for STYLE in "Regular"; do
+            python width.py ${PRAGMA_ID_500}-${STYLE}.ttf -l -200 -n 30 -a 1040
+
+            gftools update-nameids "${PRAGMA_ID_500}-${STYLE}.ttf" \
+              --uniqueid "$PRAGMA_ID_500-$STYLE-$NOW" \
+              --designer "$FUSION_DEVELOPER" \
+              --manufacturer "$FUSION_DEVELOPER" \
+              --trademark "$PRAGMA_NAME_500" \
+              --version "$NOW; $FUSION_VERSION" \
+              --copyright "$(echo -e "$IOSEVKA_COPYRIGHT\n$LXGW_COPYRIGHT\n$FUSION_COPYRIGHT")" \
+              --license "$FUSION_LICENSE" \
+              --urlvendor "https://github.com/georgealbert/Iosevka" \
+              --urldesigner "https://www.albertzhou.net" \
+              --urllicense "https://openfontlicense.org"
+            mv "${PRAGMA_ID_500}-${STYLE}.ttf.fix" "${PRAGMA_ID_500}-${STYLE}.ttf"
+          done
 
       - name: Generate artifact info
         run: |
