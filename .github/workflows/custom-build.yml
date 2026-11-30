@@ -271,3 +271,4 @@ jobs:
             ${{ env.PRAGMA }}NerdFontMono-Italic.ttf
             ${{ env.SS05_ID }}-Regular.ttf
             ${{ env.PRAGMA_ID }}-Regular.ttf
+            ${{ env.PRAGMA_ID_500 }}-Regular.ttf
