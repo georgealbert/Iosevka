@@ -74,15 +74,15 @@ jobs:
       - name: Patch Iosevka
         run: |
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-Regular.ttf
-          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-bold.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-Bold.ttf
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-Italic.ttf
 
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Regular.ttf
-          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-bold.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Bold.ttf
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Italic.ttf
 
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA_500}/TTF/${PRAGMA_500}-Regular.ttf
-          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA_500}/TTF/${PRAGMA_500}-bold.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA_500}/TTF/${PRAGMA_500}-Bold.ttf
 
       - name: Download LXGWWenKaiMonoLite
         run: |
@@ -95,7 +95,7 @@ jobs:
 
       - name: Merge font by FontForge
         run: |
-          for STYLE in "Regular" "bold"; do
+          for STYLE in "Regular" "Bold"; do
             fontforge "fuse_fonts.ff" \
               "LXGWWenKaiMonoLite-${STYLE}.ttf" \
               "${SS05}NerdFontMono-${STYLE}.ttf" \
@@ -134,7 +134,7 @@ jobs:
           python width.py -f 520 ${SS05}NerdFontMono-Regular.ttf -l -200 -n 30
           python width.py -f 520 ${PRAGMA}NerdFontMono-Regular.ttf -l -200 -n 30
 
-          for STYLE in "Regular" "bold"; do
+          for STYLE in "Regular" "Bold"; do
             python width.py -m ${SS05_ID}-${STYLE}.ttf -o 1000 -t 1040 > /dev/null
             python width.py -m ${SS05_ID}-${STYLE}-w1040.ttf -o 500 -t 520 > /dev/null
             mv ${SS05_ID}-${STYLE}-w1040-w520.ttf ${SS05_ID}-${STYLE}.ttf
@@ -154,7 +154,7 @@ jobs:
             mv "${SS05_ID}-${STYLE}.ttf.fix" "${SS05_ID}-${STYLE}.ttf"
           done
 
-          for STYLE in "Regular" "bold"; do
+          for STYLE in "Regular" "Bold"; do
             python width.py -m ${PRAGMA_ID}-${STYLE}.ttf -o 1000 -t 1040 > /dev/null
             python width.py -m ${PRAGMA_ID}-${STYLE}-w1040.ttf -o 500 -t 520 > /dev/null
             mv ${PRAGMA_ID}-${STYLE}-w1040-w520.ttf ${PRAGMA_ID}-${STYLE}.ttf
@@ -174,7 +174,7 @@ jobs:
             mv "${PRAGMA_ID}-${STYLE}.ttf.fix" "${PRAGMA_ID}-${STYLE}.ttf"
           done
 
-          for STYLE in "Regular" "bold"; do
+          for STYLE in "Regular" "Bold"; do
             python width.py -f 500 ${PRAGMA_ID_500}-${STYLE}.ttf -l -200 -n 30 -a 1000
 
             gftools update-nameids "${PRAGMA_ID_500}-${STYLE}.ttf" \
@@ -268,19 +268,19 @@ jobs:
           files: |
             iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-Regular.ttf
             iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-Italic.ttf
-            iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-bold.ttf
+            iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-Bold.ttf
             iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-Regular.ttf
             iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-Italic.ttf
-            iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-bold.ttf
+            iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-Bold.ttf
             ${{ env.SS05 }}NerdFontMono-Regular.ttf
             ${{ env.SS05 }}NerdFontMono-Italic.ttf
-            ${{ env.SS05 }}NerdFontMono-bold.ttf
+            ${{ env.SS05 }}NerdFontMono-Bold.ttf
             ${{ env.PRAGMA }}NerdFontMono-Regular.ttf
             ${{ env.PRAGMA }}NerdFontMono-Italic.ttf
-            ${{ env.PRAGMA }}NerdFontMono-bold.ttf
+            ${{ env.PRAGMA }}NerdFontMono-Bold.ttf
             ${{ env.SS05_ID }}-Regular.ttf
-            ${{ env.SS05_ID }}-bold.ttf
+            ${{ env.SS05_ID }}-Bold.ttf
             ${{ env.PRAGMA_ID }}-Regular.ttf
-            ${{ env.PRAGMA_ID }}-bold.ttf
+            ${{ env.PRAGMA_ID }}-Bold.ttf
             ${{ env.PRAGMA_ID_500 }}-Regular.ttf
-            ${{ env.PRAGMA_ID_500 }}-bold.ttf
+            ${{ env.PRAGMA_ID_500 }}-Bold.ttf
