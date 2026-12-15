@@ -56,7 +56,7 @@ shape = 520
 menu = 5
 css = "normal"
 
-[buildPlans.IosevkaTermSS05.weights.bold]
+[buildPlans.IosevkaTermSS05.weights.Bold]
 shape = 800
 menu = 700
 css = 700
@@ -104,7 +104,7 @@ hintParams = ["-a", "qqq"]
     # menu = 600
     # css = 600
     
-    [buildPlans.Pragmasevka.weights.bold]
+    [buildPlans.Pragmasevka.weights.Bold]
     shape = 800
     menu = 700
     css = 700
@@ -161,7 +161,7 @@ hintParams = ["-a", "qqq"]
     menu = 400
     css = 400
 
-    [buildPlans.Pragmasevka500.weights.bold]
+    [buildPlans.Pragmasevka500.weights.Bold]
     shape = 800
     menu = 700
     css = 700
