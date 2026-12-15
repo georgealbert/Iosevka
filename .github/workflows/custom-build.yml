@@ -14,7 +14,7 @@ env:
   FUSION_COPYRIGHT: Copyright 2025-2026, Albert (${{ github.server_url }}/${{ github.repository }})
   FUSION_LICENSE: "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org"
   IOSEVKA_COPYRIGHT: Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net).
-  FUSION_VERSION: LXGW v1.530; Iosevka 34.9.1; ttfautohint (v1.8.4); Nerd Fonts 3.5.1
+  FUSION_VERSION: LXGW v1.530; Iosevka 34.9.2; ttfautohint (v1.8.4); Nerd Fonts 3.5.1
   LXGW_COPYRIGHT: Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai-Lite). Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
   LXGW_WENKAI_LITE: https://github.com/lxgw/LxgwWenKai-Lite/releases/download/v1.530/LXGWWenKaiMonoLite-Regular.ttf
   PRAGMA_NAME: Pragmasevka Nerd Font Mono + LXGW WenKai Mono Lite
@@ -74,10 +74,15 @@ jobs:
       - name: Patch Iosevka
         run: |
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-Regular.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-bold.ttf
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${SS05}/TTF/${SS05}-Italic.ttf
+
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Regular.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-bold.ttf
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA}/TTF/${PRAGMA}-Italic.ttf
+
           ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA_500}/TTF/${PRAGMA_500}-Regular.ttf
+          ./font-patcher --quiet --adjust-line-height --complete --careful -s iosevka/dist/${PRAGMA_500}/TTF/${PRAGMA_500}-bold.ttf
 
       - name: Download LXGWWenKaiMonoLite
         run: |
@@ -90,7 +95,7 @@ jobs:
 
       - name: Merge font by FontForge
         run: |
-          for STYLE in "Regular"; do
+          for STYLE in "Regular" "bold"; do
             fontforge "fuse_fonts.ff" \
               "LXGWWenKaiMonoLite-${STYLE}.ttf" \
               "${SS05}NerdFontMono-${STYLE}.ttf" \
@@ -129,7 +134,7 @@ jobs:
           python width.py -f 520 ${SS05}NerdFontMono-Regular.ttf -l -200 -n 30
           python width.py -f 520 ${PRAGMA}NerdFontMono-Regular.ttf -l -200 -n 30
 
-          for STYLE in "Regular"; do
+          for STYLE in "Regular" "bold"; do
             python width.py -m ${SS05_ID}-${STYLE}.ttf -o 1000 -t 1040 > /dev/null
             python width.py -m ${SS05_ID}-${STYLE}-w1040.ttf -o 500 -t 520 > /dev/null
             mv ${SS05_ID}-${STYLE}-w1040-w520.ttf ${SS05_ID}-${STYLE}.ttf
@@ -149,7 +154,7 @@ jobs:
             mv "${SS05_ID}-${STYLE}.ttf.fix" "${SS05_ID}-${STYLE}.ttf"
           done
 
-          for STYLE in "Regular"; do
+          for STYLE in "Regular" "bold"; do
             python width.py -m ${PRAGMA_ID}-${STYLE}.ttf -o 1000 -t 1040 > /dev/null
             python width.py -m ${PRAGMA_ID}-${STYLE}-w1040.ttf -o 500 -t 520 > /dev/null
             mv ${PRAGMA_ID}-${STYLE}-w1040-w520.ttf ${PRAGMA_ID}-${STYLE}.ttf
@@ -169,7 +174,7 @@ jobs:
             mv "${PRAGMA_ID}-${STYLE}.ttf.fix" "${PRAGMA_ID}-${STYLE}.ttf"
           done
 
-          for STYLE in "Regular"; do
+          for STYLE in "Regular" "bold"; do
             python width.py -f 500 ${PRAGMA_ID_500}-${STYLE}.ttf -l -200 -n 30 -a 1000
 
             gftools update-nameids "${PRAGMA_ID_500}-${STYLE}.ttf" \
@@ -263,12 +268,19 @@ jobs:
           files: |
             iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-Regular.ttf
             iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-Italic.ttf
+            iosevka/dist/${{ env.SS05 }}/TTF/${{ env.SS05 }}-bold.ttf
             iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-Regular.ttf
             iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-Italic.ttf
+            iosevka/dist/${{ env.PRAGMA }}/TTF/${{ env.PRAGMA }}-bold.ttf
             ${{ env.SS05 }}NerdFontMono-Regular.ttf
             ${{ env.SS05 }}NerdFontMono-Italic.ttf
+            ${{ env.SS05 }}NerdFontMono-bold.ttf
             ${{ env.PRAGMA }}NerdFontMono-Regular.ttf
             ${{ env.PRAGMA }}NerdFontMono-Italic.ttf
+            ${{ env.PRAGMA }}NerdFontMono-bold.ttf
             ${{ env.SS05_ID }}-Regular.ttf
+            ${{ env.SS05_ID }}-bold.ttf
             ${{ env.PRAGMA_ID }}-Regular.ttf
+            ${{ env.PRAGMA_ID }}-bold.ttf
             ${{ env.PRAGMA_ID_500 }}-Regular.ttf
+            ${{ env.PRAGMA_ID_500 }}-bold.ttf

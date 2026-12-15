@@ -56,6 +56,11 @@ shape = 520
 menu = 5
 css = "normal"
 
+[buildPlans.IosevkaTermSS05.weights.bold]
+shape = 800
+menu = 700
+css = 700
+
 [buildPlans.Pragmasevka]
 family = "Pragmasevka"
 spacing = "term"
@@ -99,10 +104,10 @@ hintParams = ["-a", "qqq"]
     # menu = 600
     # css = 600
     
-    # [buildPlans.Pragmasevka.weights.bold]
-    # shape = 800
-    # menu = 700
-    # css = 700
+    [buildPlans.Pragmasevka.weights.bold]
+    shape = 800
+    menu = 700
+    css = 700
 
     # [buildPlans.Pragmasevka.weights.black]
     # shape = 900
@@ -155,3 +160,8 @@ hintParams = ["-a", "qqq"]
     shape = 425
     menu = 400
     css = 400
+
+    [buildPlans.Pragmasevka500.weights.bold]
+    shape = 800
+    menu = 700
+    css = 700
