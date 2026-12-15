@@ -88,7 +88,7 @@ jobs:
       - name: Download LXGWWenKaiMonoLite
         run: |
           wget -q ${LXGW_WENKAI_LITE}
-          wget -q ${LXGW_WENKAI_LITE_BOLD}
+          wget -q ${LXGW_WENKAI_LITE_BOLD} -o LXGWWenKaiMonoLite-Bold.ttf
 
       - name: Download width.py & fuse_fonts.ff
         run: |
